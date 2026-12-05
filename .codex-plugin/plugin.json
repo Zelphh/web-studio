@@ -1,0 +1,16 @@
+{
+  "name": "web-studio",
+  "version": "0.2.0",
+  "description": "Cria e edita sites e apps orquestrando Hallmark, Astryx, 21st.dev, Hairline e unslop: escolhe quem lidera cada tela e entrega algo que roda.",
+  "author": { "name": "Zelphh", "url": "https://github.com/Zelphh" },
+  "homepage": "https://github.com/Zelphh/web-studio",
+  "repository": "https://github.com/Zelphh/web-studio",
+  "license": "MIT",
+  "keywords": ["web", "design", "ui", "frontend", "hallmark", "astryx", "21st", "hairline", "unslop"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Web Studio",
+    "shortDescription": "Cria e edita sites e apps com Hallmark, Astryx, 21st.dev, Hairline e unslop",
+    "category": "Coding"
+  }
+}

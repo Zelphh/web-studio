@@ -9,7 +9,7 @@
       "displayName": "Web Studio",
       "source": "./",
       "description": "Cria e edita sites e apps orquestrando Hallmark, Astryx, 21st.dev, Hairline e unslop.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": { "name": "Zelphh", "url": "https://github.com/Zelphh" },
       "homepage": "https://github.com/Zelphh/web-studio",
       "repository": "https://github.com/Zelphh/web-studio",

@@ -1,6 +1,6 @@
 # Web Studio
 
-Skill para o [Claude Code](https://claude.com/claude-code) que cria e edita sites e apps com acabamento de designer.
+Skill para o [Claude Code](https://claude.com/claude-code) e o [Codex](https://github.com/openai/codex) que cria e edita sites e apps com acabamento de designer.
 
 Ela não reinventa nada: orquestra cinco ferramentas abertas e decide **qual delas lidera cada trabalho**, para que não briguem entre si.
 
@@ -33,38 +33,31 @@ Entrega: roda o build, passa o lint do Hallmark (sites) ou a revisão do Astryx 
 
 ## Instalação
 
-### 1. A skill
-
-```bash
-claude plugin marketplace add Zelphh/web-studio
-claude plugin install web-studio@web-studio
-```
-
-### 2. As ferramentas que ela usa
-
-Clone o repositório e rode o instalador (pode rodar mais de uma vez; não usa sudo):
+O jeito mais rápido é clonar e rodar o instalador. Ele detecta Claude Code e/ou Codex, pode rodar mais de uma vez e não usa sudo:
 
 ```bash
 git clone https://github.com/Zelphh/web-studio.git
-bash web-studio/scripts/install.sh
+bash web-studio/scripts/install.sh            # agentes encontrados
+bash web-studio/scripts/install.sh --codex    # só Codex
+bash web-studio/scripts/install.sh --claude   # só Claude Code
 ```
 
 Ou à mão:
 
+### Claude Code
+
 ```bash
-# Plugins
+# A skill
+claude plugin marketplace add Zelphh/web-studio
+claude plugin install web-studio@web-studio
+
+# Ferramentas
 claude plugin marketplace add Nutlope/hallmark && claude plugin install hallmark@hallmark
 claude plugin marketplace add meta/astryx      && claude plugin install astryx@astryx
 claude plugin install unslop
-
-# Skills do Hairline
 npx skills add lucasmarkes/hairline --global --agent claude-code
 
-# CLIs (use sudo se o prefixo global do npm for /usr)
-npm i -g @astryxdesign/cli @21st-dev/cli
-
-# 21st: login e MCP
-21st login
+# MCP do 21st (precisa da chave, abaixo)
 claude mcp add-json --scope user 21st \
   '{"type":"http","url":"https://21st.dev/api/mcp","headers":{"x-api-key":"${API_KEY_21ST}"}}'
 ```
@@ -75,28 +68,59 @@ Crie uma chave de API em https://21st.dev/settings/api-keys e adicione ao `~/.ba
 export API_KEY_21ST="21st_sk_..."
 ```
 
-Reinicie o Claude Code.
+### Codex
 
-### 3. Conferir
+```bash
+# A skill (como plugin)
+codex plugin marketplace add Zelphh/web-studio
+codex plugin add web-studio@web-studio
+# ...ou como skill avulsa
+npx skills add Zelphh/web-studio --global --agent codex
 
-Dentro do Claude Code:
+# Ferramentas
+npx skills add Nutlope/hallmark     --global --agent codex
+npx skills add jlwin/unslop_ai      --global --agent codex
+npx skills add lucasmarkes/hairline --global --agent codex
+# a skill do Astryx é gravada em ~/.agents/skills/astryx pelo comando global (abaixo)
 
+# MCP do 21st
+21st init --client codex --write
 ```
-/web-studio doctor
+
+No Codex a rede vem desligada no sandbox padrão: a busca no 21st e os `npm install` vão pedir aprovação.
+
+### Comandos globais (os dois agentes)
+
+```bash
+npm i -g @astryxdesign/cli @21st-dev/cli   # use sudo se o prefixo global do npm for /usr
+21st login                                 # terminal interativo, sem sudo
 ```
+
+Reinicie o agente depois de instalar.
+
+### Conferir
+
+| Claude Code | Codex |
+|---|---|
+| `/web-studio:web-studio doctor` | `$web-studio doctor` |
 
 Nenhuma ferramenta é obrigatória: se faltar alguma, a skill usa um caminho alternativo e diz como instalar.
 
 ## Uso
 
+Abra o agente na pasta do projeto e peça normalmente ("cria um portfólio para mim", "monta um painel admin", "melhora essa tela"): a skill entra sozinha. Para chamar direto:
+
 ```
-/web-studio landing page para uma padaria artesanal em Curitiba
-/web-studio dashboard de vendas com filtros por período e região
-/web-studio edit src/pages/pricing.tsx
-/web-studio audit ./site
+# Claude Code
+/web-studio:web-studio landing page para uma padaria artesanal em Curitiba
+/web-studio:web-studio edit src/pages/pricing.tsx
+
+# Codex
+$web-studio dashboard de vendas com filtros por período e região
+$web-studio audit ./site
 ```
 
-Ou só peça normalmente: "cria um portfólio para mim", "monta um painel admin", "melhora essa tela".
+Dicas: mande material real (prints, fotos, números, depoimentos com nome); sem isso a skill deixa espaços reservados em vez de inventar. Um `DESIGN.md` na raiz faz ela seguir o visual do projeto à risca.
 
 ## Custos
 
@@ -106,12 +130,14 @@ Ou só peça normalmente: "cria um portfólio para mim", "monta um painel admin"
 ## Estrutura
 
 ```
-.claude-plugin/          manifests do plugin e do marketplace
+.claude-plugin/          plugin e marketplace do Claude Code
+.codex-plugin/           plugin do Codex
+.agents/plugins/         marketplace do Codex
 skills/web-studio/
   SKILL.md               fluxo e rotas
-  references/            roteamento, 21st, hairline, texto, qualidade, fallbacks
+  references/            roteamento, agentes, 21st, hairline, texto, qualidade, fallbacks
   scripts/doctor.sh      checa o que está instalado
-scripts/install.sh       instala as ferramentas
+scripts/install.sh       instala tudo (--claude, --codex)
 ```
 
 ## Licença
