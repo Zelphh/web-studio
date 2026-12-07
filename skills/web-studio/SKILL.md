@@ -1,7 +1,7 @@
 ---
 name: web-studio
 description: "Cria e edita sites e apps web com acabamento de designer, orquestrando Hallmark (direção de design), Astryx (design system), 21st.dev (componentes React/Tailwind), Hairline (ilustrações isométricas) e unslop (revisão de texto em EN/DE). Use quando o usuário pedir para criar, montar, desenhar, refazer ou editar um site, landing page, portfólio, página, dashboard, painel admin, tela de app ou componente de UI — em português ou inglês (\"cria um site\", \"faz uma landing\", \"monta um dashboard\", \"melhora essa tela\", \"build a website\", \"design a page\"). Também quando o usuário chamar web-studio pelo nome (/web-studio:web-studio no Claude Code, $web-studio no Codex)."
-argument-hint: "<o que construir> | edit <caminho> | audit <caminho> | doctor"
+argument-hint: "<o que construir> | edit <caminho> | overdrive <alvo> | audit <caminho> | doctor"
 ---
 
 # Web Studio
@@ -17,7 +17,7 @@ Funciona no **Claude Code** e no **Codex**. O nome com que cada skill é chamada
 | **21st.dev** | MCP `21st` (`search`, `get_component`) ou comando `21st` | projeto existente com shadcn/Tailwind | peça interativa pontual que o líder não tem |
 | **Hairline** | skills `hairline-create`, `hairline-adopt` | — | ilustração, hero, diagrama, ícone animado |
 | **unslop** | skill `unslop` | — | passada final em texto em **inglês ou alemão** |
-| **Impeccable** | skill `impeccable` | — | crítica visual e refinamento de telas novas ou redesenhadas |
+| **Impeccable** | skill `impeccable` | — | brief, crítica visual e refinamento de telas novas ou redesenhadas |
 | **Web Animation Design** | skill `web-animation-design` | — | implementação de animações e feedback de interação |
 | **Web Design Guidelines** | skill `web-design-guidelines` | — | revisão de usabilidade e acessibilidade |
 | **UI/UX Pro Max** | skill `ui-ux-pro-max` | — | exploração de padrões de interface e direção visual a partir do contexto |
@@ -33,9 +33,21 @@ Nunca dois líderes na mesma tela. Hallmark e Astryx têm regras que se contradi
 2. Leia o projeto: `package.json`, `components.json` (shadcn), config do Tailwind, `DESIGN.md`/`design.md`, `AGENTS.md`/`CLAUDE.md` (bloco Astryx), pasta `.hallmark/`, `.21st/`.
 3. Classifique o pedido com [`references/routing.md`](references/routing.md). Diga em **uma linha** qual rota escolheu e por quê, antes de começar.
 
-Perguntas: uma única mensagem, junto com as perguntas do líder. No Claude Code use a ferramenta de perguntas se houver; no Codex, texto simples, e espere a resposta.
+Agrupe as perguntas de descoberta com as do líder. Use a ferramenta de perguntas quando disponível ou apresente as opções na conversa.
 
-Se a estrutura de uma tela nova ou redesenhada estiver em aberto, identifique no projeto e no pedido quem usa a tela, em que situação e qual tarefa precisa concluir. Antes de montar a UI, consulte `ui-ux-pro-max` em modo `--design-system` com o tipo de tela e a tarefa principal, além do setor. Compare os padrões pertinentes pela facilidade de concluir a tarefa, pela hierarquia e pela densidade. Use somente as sugestões que atendem à tarefa e siga a identidade, os tokens e os componentes do líder da rota.
+### Brief antes do código
+
+Para uma tela nova ou redesenhada com estrutura em aberto, use o roteiro de descoberta de `impeccable shape` como referência. Leia o contexto do projeto e registre quem usa a tela, em que situação e com que frequência, qual tarefa precisa concluir e como reconhecer o sucesso. Use o mesmo brief se o Impeccable estiver indisponível.
+
+#### Escolha guiada
+
+Antes de implementar uma tela nova, um redesign ou um componente que altere o fluxo principal, convide o usuário a decidir quando houver uma escolha relevante em aberto. Apresente até duas opções viáveis. Explique o que a pessoa vê ou faz em cada uma, a consequência para a tarefa e qual opção você recomenda. Inclua um esboço simples quando ele ajudar a entender a diferença. Por exemplo, um painel lateral mantém a lista visível durante a edição, enquanto uma página dedicada dá espaço para um formulário longo e pode ter uma URL própria.
+
+Ofereça “Siga com sua recomendação” como forma de delegar e aguarde a escolha antes de implementar a parte afetada. Aproveite direções já escolhidas ou delegadas pelo usuário. Em ajustes pequenos ou decisões rotineiras de implementação, siga com o contexto disponível e indique suposições relevantes. Compartilhe no brief a direção escolhida, a ação principal e os estados que precisam de feedback antes de escrever o código da tela.
+
+Com a estrutura definida, consulte `ui-ux-pro-max --design-system` com o tipo de tela, a tarefa principal e o setor para explorar composição visual, tipografia e cores. Use somente as sugestões que atendem à tarefa e siga a identidade, os tokens e os componentes do líder da rota.
+
+Se o usuário ativar explicitamente o modo opcional [`overdrive`](references/overdrive.md), resolva a direção do efeito antes de implementar a seção escolhida. Verifique a versão alternativa durante a entrega.
 
 ### 1. Rotas
 
@@ -62,8 +74,8 @@ Mesmo líder do projeto (ou rota A/B se for avulso). Procure primeiro no 21st (b
 
 ### Acabamento visual e interação
 
-- Em uma tela nova ou redesign, defina composição, hierarquia tipográfica e tratamento visual a partir do público, da tarefa principal e das referências fornecidas. Preserve os tokens e as restrições do líder. Na primeira versão, use `impeccable critique <tela>`, priorize os problemas que deixam a composição genérica ou a ação principal pouco clara e aplique o refinamento pertinente, como `layout` ou `typeset`. Use os critérios do Impeccable em uma revisão local e traga os achados para a conversa. Pule os passos de publicação de relatórios e ativação de hooks.
-- Em interfaces interativas novas ou quando o pedido incluir animação, defina quais mudanças de estado merecem movimento e use `web-animation-design` durante a implementação. Considere resposta ao pressionar, entrada e saída de painéis e confirmação de ações, conforme o fluxo. Em páginas de apresentação com movimento solicitado, considere também uma transição de entrada para a seção principal. Siga o suporte a movimento reduzido do projeto e mantenha as ações responsivas durante as transições.
+- Em interfaces interativas novas, redesenhadas ou com animação solicitada, defina as mudanças de estado relevantes antes de implementá-las com `web-animation-design`. Para cada uma, registre o gatilho, a mudança de estado, o feedback esperado e como ele aparece com movimento reduzido. Mantenha as ações responsivas durante as transições.
+- Por exemplo, ao salvar, o botão responde imediatamente e mostra “Salvando…” durante a espera. No sucesso, a tela confirma o salvamento. Em caso de erro, preserva os dados e oferece nova tentativa. Com movimento reduzido, os mesmos estados continuam claros por meio dos rótulos e das mensagens.
 - Quando criar ou alterar um fluxo interativo, aplique `web-design-guidelines` aos arquivos afetados antes de entregar.
 
 ### 2. Texto
@@ -76,11 +88,11 @@ Regras de [`references/copy.md`](references/copy.md):
 ### 3. Entrega
 
 Antes de dizer "pronto":
-1. **Roda?** Instale dependências, rode o build (`npm run build` ou equivalente) e corrija erros. Entregue o build, não a descrição dele.
-2. **Checagem do líder:** rota A → `node <hallmark-dir>/scripts/sloplint.mjs <saída> --render` até limpo (o `doctor.sh` mostra o caminho); rota B → releia cada arquivo procurando CSS/hex/div cru.
-3. **Checklist** de [`references/quality.md`](references/quality.md) (foco visível, movimento reduzido, overflow, contraste, 1280×800, mobile).
-4. **Confira no navegador**: suba o projeto e use `playwright-cli` (ou `npx playwright cli`) para abrir a página em desktop e mobile. Percorra a tarefa principal, teste teclado e interações de toque quando relevantes e confirme o feedback de cada ação. Registre screenshots quando ajudarem a comparar ou demonstrar o resultado. Se o Playwright estiver indisponível, use o navegador disponível no ambiente. Se a verificação visual estiver indisponível, informe o comando e a URL para reprodução.
-5. Resumo final: rota usada, o que cada ferramenta fez, como rodar, o que ficou como espaço reservado.
+1. **Renderize a primeira versão.** Instale as dependências, suba o projeto e abra a página em desktop e mobile com `playwright-cli` (ou `npx playwright cli`). Percorra a tarefa principal, teste teclado e toque quando relevantes e verifique o feedback planejado, incluindo movimento reduzido.
+2. **Revise e corrija.** Para tela nova ou redesign, use `impeccable critique <tela>` na versão renderizada. Aplique o checklist de [`references/quality.md`](references/quality.md) e corrija primeiro o que dificulta entender ou concluir a tarefa. Se a tela parecer genérica, revise composição, conteúdo e imagens antes de polir detalhes. Mantenha a crítica local e traga os achados para a conversa, pulando publicação de relatórios e ativação de hooks.
+3. **Reteste a versão corrigida.** Repita no navegador os trechos afetados e confira as larguras ou os modos de interação que a correção possa impactar. Registre screenshots quando ajudarem a demonstrar o resultado. Se o Playwright estiver indisponível, use outro navegador do ambiente. Se a verificação visual estiver indisponível, informe o que ficou pendente e passe o comando e a URL para reprodução.
+4. **Valide a entrega final.** Rode o build (`npm run build` ou equivalente). Na rota A, rode `node <hallmark-dir>/scripts/sloplint.mjs <saída> --render` quando disponível (o `doctor.sh` mostra o caminho). Na rota B, revise os arquivos alterados procurando CSS, hex ou div cru. Corrija problemas introduzidos e repita as verificações afetadas.
+5. Resuma a rota e a decisão de design, o que foi corrigido e retestado, como rodar e eventuais espaços reservados.
 
 Se o sandbox bloquear rede ou um comando (comum no Codex): diga o que foi bloqueado, siga o fallback e não tente mudar a configuração do agente.
 
@@ -88,5 +100,6 @@ Se o sandbox bloquear rede ou um comando (comum no Codex): diga o que foi bloque
 
 - `<pedido>` — fluxo completo acima.
 - `edit <caminho>` — força a rota C.
+- `overdrive <alvo>` — ativa a exploração visual avançada para uma tela ou seção e segue a rota do projeto.
 - `audit <caminho>` — relatório sem editar: em projeto Astryx use o checklist de `quality.md`; nos outros, o verbo `audit` da skill `hallmark`.
 - `doctor` — só roda `scripts/doctor.sh` e explica como resolver o que faltar.

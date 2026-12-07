@@ -8,7 +8,7 @@ Derivado do "Floor" do Hallmark, adaptado para funcionar também dentro de um de
 - [ ] **Build passa** sem erro e sem warning novo de tipo/lint.
 - [ ] **Cores e fontes via tokens** (variáveis CSS, tema Tailwind/shadcn ou tokens Astryx). Nenhum hex/rgb/`font-family` literal fora do bloco de tokens.
 - [ ] **Foco visível:** todo elemento interativo tem `:focus-visible`, aparecendo na hora.
-- [ ] **Movimento:** toda animação tem fallback `prefers-reduced-motion: reduce`; nada de `transition: all`; não anima `width`/`height`/`top`/`left`.
+- [ ] **Movimento:** o feedback previsto para cada mudança de estado aparece com e sem movimento reduzido. Toda animação tem fallback `prefers-reduced-motion: reduce`. Evite `transition: all` e animações de `width`, `height`, `top` e `left`.
 - [ ] **Sem rolagem horizontal:** `overflow-x: clip` em `html` e `body` (nunca `hidden`, nunca `100vw`); colunas com imagem usam `minmax(0, 1fr)`; títulos grandes quebram (`overflow-wrap: break-word; min-width: 0`).
 - [ ] **Conteúdo visível sem JavaScript** (sites): nada essencial depende de script para aparecer.
 - [ ] **Nada inventado:** nenhuma métrica, depoimento, logo ou caso que o usuário não deu.
@@ -19,6 +19,8 @@ Derivado do "Floor" do Hallmark, adaptado para funcionar também dentro de um de
 - [ ] **Imagens** com `alt` útil (ou `alt=""` se decorativas) e dimensões definidas.
 
 ## Reflexos de "cara de IA" (corrija ou justifique)
+
+Em uma tela nova ou redesenhada, imagine trocar o logo e as cores. Que parte da composição, do conteúdo ou das imagens ainda mostra para qual produto e tarefa a tela foi feita? Se tudo servir para qualquer produto do setor, reforce os elementos específicos antes de ajustar detalhes visuais.
 
 - Gradiente roxo→azul, glow neon, glassmorphism sem motivo.
 - Card dentro de card; grade de 3 cards idênticos com ícone + título + frase.

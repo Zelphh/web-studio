@@ -34,7 +34,9 @@ Projeto novo?
 
 Texto: nunca inventa métricas, depoimentos ou logos. Em inglês/alemão passa pelo unslop; em português, por um checklist próprio de vícios de texto de IA.
 
-Entrega: roda o build, passa o lint do Hallmark (sites) ou a revisão do Astryx (apps), um checklist de acessibilidade e responsividade, e confere no navegador quando há um disponível.
+Quando uma decisão de design está em aberto e muda o fluxo principal, o Web Studio apresenta as opções antes de implementar. Você pode escolher a direção ou seguir a recomendação do agente. O brief registra o público, a tarefa e a direção escolhida. Em telas interativas novas ou redesenhadas, o feedback e o movimento são definidos pelas mudanças de estado.
+
+Na entrega, o Web Studio percorre o fluxo no navegador quando disponível, corrige os problemas encontrados e retesta os trechos afetados. Também roda o build e a checagem do líder da rota.
 
 ## Instalação
 
@@ -152,6 +154,26 @@ $web-studio audit ./site
 ```
 
 Dicas: mande material real (prints, fotos, números, depoimentos com nome); sem isso a skill deixa espaços reservados em vez de inventar. Um `DESIGN.md` na raiz faz ela seguir o visual do projeto à risca.
+
+### Overdrive opcional
+
+Use o modo Overdrive quando quiser explorar imagens animadas, transições mais elaboradas ou 3D em uma seção. O Web Studio apresenta duas ideias e você pode escolher uma delas ou seguir pelo fluxo padrão.
+
+```text
+# Claude Code (plugin)
+/web-studio:web-studio overdrive no hero
+
+# Codex
+$web-studio overdrive no hero
+```
+
+O modo usa o Impeccable para explorar a direção e escolhe a técnica conforme a proposta aceita. GSAP cobre sequências de animação e scroll, Three.js cobre cenas 3D interativas e Rive cobre ilustrações que reagem à interface. Instale as skills opcionais que quiser disponibilizar:
+
+```bash
+npx skills add greensock/gsap-skills --skill gsap-timeline gsap-scrolltrigger --global --agent claude-code codex
+npx skills add emiliodominguez/threejs-skills --skill threejs-fundamentals threejs-interaction threejs-performance --global --agent claude-code codex
+npx skills add rive-app/skills --skill rive --global --agent claude-code codex
+```
 
 ## Custos
 
