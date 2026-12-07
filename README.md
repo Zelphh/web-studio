@@ -2,7 +2,7 @@
 
 Skill para o [Claude Code](https://claude.com/claude-code) e o [Codex](https://github.com/openai/codex) que cria e edita sites e apps com acabamento de designer.
 
-Ela não reinventa nada: orquestra cinco ferramentas abertas e decide **qual delas lidera cada trabalho**, para que não briguem entre si.
+Ela orquestra ferramentas abertas e decide **qual delas lidera cada trabalho**.
 
 | Ferramenta | Papel no estúdio |
 |---|---|
@@ -11,6 +11,11 @@ Ela não reinventa nada: orquestra cinco ferramentas abertas e decide **qual del
 | [21st.dev](https://21st.dev) | Componentes React/Tailwind prontos (modelo shadcn), adaptados aos tokens do projeto. |
 | [Hairline](https://github.com/lucasmarkes/hairline) | Ilustrações isométricas em linha que reagem ao mouse, no lugar de imagens genéricas. |
 | [unslop](https://github.com/jlwin/unslop_ai) | Revisão final de texto em inglês e alemão. |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Crítica visual e refinamento da composição, tipografia e hierarquia. |
+| [Web Animation Design](https://github.com/vercel-labs/open-agents/tree/main/.agents/skills/web-animation-design) | Animações e microinterações em mudanças de estado. |
+| [Web Design Guidelines](https://vercel.com/design/guidelines) | Revisão de usabilidade e acessibilidade de fluxos interativos. |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Pesquisa padrões, composição e direção visual a partir do produto e da tarefa. |
+| [Playwright CLI](https://playwright.dev/agent-cli/skills) | Valida a interface renderizada em desktop e mobile e percorre os fluxos no navegador. |
 
 ## Como ela decide
 
@@ -97,6 +102,32 @@ npm i -g @astryxdesign/cli @21st-dev/cli   # use sudo se o prefixo global do npm
 ```
 
 Reinicie o agente depois de instalar.
+
+### Skills de design e validação
+
+Para instalar somente as skills de design e validação, rode a partir da raiz do repositório:
+
+```bash
+bash scripts/install.sh --design-skills-only
+```
+
+Use `--codex` ou `--claude` para selecionar um agente. Para instalar uma skill individualmente, acrescente `--agent codex` ou `--agent claude-code` ao comando correspondente:
+
+```bash
+npx skills add pbakaus/impeccable --skill impeccable --global
+npx skills add vercel-labs/open-agents --skill web-animation-design --global
+npx skills add vercel-labs/agent-skills --skill web-design-guidelines --global
+npx skills add microsoft/playwright-cli --skill playwright-cli --global
+```
+
+O UI/UX Pro Max usa o instalador próprio e requer Python 3 para a busca:
+
+```bash
+npx ui-ux-pro-max-cli init --ai universal --global  # Codex
+npx ui-ux-pro-max-cli init --ai claude --global     # Claude Code
+```
+
+Para executar a validação no navegador, instale o comando com `npm i -g @playwright/cli` ou use `npx playwright cli` se o projeto já tiver uma versão compatível do Playwright.
 
 ### Conferir
 

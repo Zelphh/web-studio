@@ -11,6 +11,11 @@ As regras de design são as mesmas em qualquer agente. Muda só como as ferramen
 | Astryx | `astryx:astryx` (plugin) ou `astryx` | `$astryx` |
 | unslop | `unslop:unslop` (plugin) ou `unslop` | `$unslop` |
 | Hairline | `hairline-create`, `hairline-adopt` | `$hairline-create`, `$hairline-adopt` |
+| Impeccable | `/impeccable critique <tela>` | `$impeccable critique <tela>` |
+| Web Animation Design | `web-animation-design` | `$web-animation-design` |
+| Web Design Guidelines | `web-design-guidelines` | `$web-design-guidelines` |
+| UI/UX Pro Max | `ui-ux-pro-max` | `$ui-ux-pro-max` |
+| Playwright CLI | `playwright-cli` | `$playwright-cli` |
 
 Se a skill não estiver carregada pelo nome, leia o `SKILL.md` dela direto no disco (caminhos abaixo) e siga o texto.
 
@@ -29,7 +34,7 @@ Se a skill não estiver carregada pelo nome, leia o `SKILL.md` dela direto no di
 |---|---|---|
 | Perguntas | ferramenta de perguntas (uma vez) | texto simples, uma vez, e espera |
 | Subagentes | sim (revisão com contexto limpo pode ir para um subagente) | não: faça a revisão na mesma conversa e diga isso |
-| Navegador | Claude in Chrome / navegador embutido, quando disponível | não: entregue o comando e a URL para o usuário abrir |
+| Navegador | Claude in Chrome ou navegador disponível no ambiente | navegador disponível no ambiente |
 | Rede | liberada (sujeita a permissão) | desligada por padrão no sandbox `workspace-write`: `21st`, `npm install` e `npx` podem pedir aprovação |
 | Hooks de edição | possíveis (o Hallmark tem um hook opcional) | não: o `sloplint` da entrega é a única checagem mecânica |
 

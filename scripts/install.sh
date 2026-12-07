@@ -2,7 +2,7 @@
 # Instala o web-studio e as ferramentas que ele orquestra. Pode rodar mais de uma vez.
 # Não usa sudo: se o prefixo global do npm não for gravável, mostra o comando para você rodar.
 #
-# Uso: install.sh [--claude] [--codex]
+# Uso: install.sh [--claude] [--codex] [--design-skills-only]
 #   sem flags: instala para os agentes encontrados (claude e/ou codex)
 
 set -u
@@ -12,11 +12,12 @@ step() { printf '\n==> %s\n' "$1"; }
 
 repo_dir="$(cd "$(dirname "$0")/.." && pwd)"
 
-want_claude=0; want_codex=0
+want_claude=0; want_codex=0; design_only=0
 for a in "$@"; do
   case "$a" in
     --claude) want_claude=1 ;;
     --codex)  want_codex=1 ;;
+    --design-skills-only) design_only=1 ;;
     -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
     *) echo "opção desconhecida: $a" >&2; exit 2 ;;
   esac
@@ -29,6 +30,47 @@ if [ $want_claude -eq 0 ] && [ $want_codex -eq 0 ]; then
   echo "Nem Claude Code nem Codex encontrados. Use --claude ou --codex." >&2; exit 1
 fi
 if ! have npm; then echo "npm não encontrado. Instale Node 20+." >&2; exit 1; fi
+
+install_design_skills() {
+  local name source agent skill_dir status=0
+  local agents=() missing=()
+  [ "$want_claude" -eq 1 ] && agents+=(claude-code)
+  [ "$want_codex" -eq 1 ] && agents+=(codex)
+
+  step "Skills de design e validação"
+  while read -r name source; do
+    missing=()
+    for agent in "${agents[@]}"; do
+      skill_dir="$HOME/.agents/skills"
+      [ "$agent" = claude-code ] && skill_dir="$HOME/.claude/skills"
+      if [ -f "$skill_dir/$name/SKILL.md" ]; then
+        echo "$name já instalada ($agent)"
+      else
+        missing+=("$agent")
+      fi
+    done
+    if [ "${#missing[@]}" -gt 0 ]; then
+      npx -y skills add "$source" --skill "$name" --global --agent "${missing[@]}" --yes </dev/null || status=1
+    fi
+  done <<'SKILLS'
+impeccable pbakaus/impeccable
+web-animation-design vercel-labs/open-agents
+web-design-guidelines vercel-labs/agent-skills
+playwright-cli microsoft/playwright-cli
+SKILLS
+  if [ "$want_codex" -eq 1 ] && [ ! -f "$HOME/.agents/skills/ui-ux-pro-max/SKILL.md" ]; then
+    npx -y ui-ux-pro-max-cli init --ai universal --global </dev/null || status=1
+  fi
+  if [ "$want_claude" -eq 1 ] && [ ! -f "$HOME/.claude/skills/ui-ux-pro-max/SKILL.md" ]; then
+    npx -y ui-ux-pro-max-cli init --ai claude --global </dev/null || status=1
+  fi
+  return "$status"
+}
+
+if [ "$design_only" -eq 1 ]; then
+  install_design_skills
+  exit $?
+fi
 
 # --- Comandos globais (servem aos dois agentes) ---------------------------
 step "Comandos globais (astryx, 21st)"
@@ -117,6 +159,8 @@ if [ $want_codex -eq 1 ]; then
 fi
 
 # --- Pendências ----------------------------------------------------------
+design_status=0
+install_design_skills || design_status=$?
 step "Falta fazer à mão"
 if have 21st && timeout 15 21st whoami 2>&1 | grep -qi 'not logged'; then
   echo "- Rode '21st login' (terminal interativo, sem sudo)."
@@ -125,3 +169,4 @@ if [ $want_claude -eq 1 ] && [ -z "${API_KEY_21ST:-}" ]; then
   echo "- Crie uma chave em https://21st.dev/settings/api-keys e adicione ao ~/.bashrc:  export API_KEY_21ST=\"21st_sk_...\""
 fi
 echo "- Reinicie o agente (Claude Code / Codex) para carregar skills, plugins e MCP."
+exit "$design_status"

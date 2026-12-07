@@ -60,6 +60,10 @@ check_claude() {
     if has_skill "$p" "${skills[@]}"; then ok "$p" "instalada"
     else miss "$p" "npx skills add lucasmarkes/hairline --global --agent claude-code"; fi
   done
+  for p in impeccable web-animation-design web-design-guidelines ui-ux-pro-max playwright-cli; do
+    if has_skill "$p" "${skills[@]}"; then ok "$p" "instalada"
+    else miss "$p" "veja as skills de design e validação no README"; fi
+  done
 
   local mcp; mcp="$(claude mcp get 21st 2>/dev/null | grep -i 'status' | sed 's/^ *//' || true)"
   if [ -z "$mcp" ]; then miss "21st (MCP)" "não registrado; veja o README"
@@ -81,7 +85,7 @@ check_codex() {
   local skills=("$HOME/.agents/skills" ".agents/skills" "$HOME/.codex/skills")
 
   local p
-  for p in hallmark astryx unslop hairline-create hairline-adopt; do
+  for p in hallmark astryx unslop hairline-create hairline-adopt impeccable web-animation-design web-design-guidelines ui-ux-pro-max playwright-cli; do
     if has_skill "$p" "${skills[@]}"; then ok "$p" "instalada"
     else miss "$p" "veja references/fallbacks.md (coluna Codex)"; fi
   done
@@ -104,6 +108,11 @@ esac
 
 # --- Comandos (servem aos dois agentes) ---------------------------------
 echo "Comandos"
+if have python3; then ok "python3" "disponível para UI/UX Pro Max"
+else miss "python3" "necessário para a busca de UI/UX Pro Max"; fi
+if have playwright-cli; then ok "Playwright CLI" "comando disponível"
+else miss "Playwright CLI" "npm i -g @playwright/cli"; fi
+
 if have astryx; then ok "astryx" "$(astryx --version 2>/dev/null | tail -1)"
 else miss "astryx" "npm i -g @astryxdesign/cli"; fi
 
